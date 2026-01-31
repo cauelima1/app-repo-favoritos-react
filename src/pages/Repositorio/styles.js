@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom/cjs/react-router-dom.min";
+import { Link } from "react-router-dom";
 import styled from "styled-components";
 
 export const Loading = styled.div`
@@ -59,10 +59,10 @@ export const IssuesList = styled.ul`
   li {
     display: flex;
     padding: 15px 10px;
-  & + li {}
-  margin-top: 12px
-}
+    & + li {
+      margin-top: 12px;
     }
+  }
 
   img {
     width: 40px;
@@ -75,26 +75,26 @@ export const IssuesList = styled.ul`
     flex: 1;
     margin-left: 12px;
 
-    p{
+    p {
       margin-top: 10px;
-      font-size:12px;
+      font-size: 12px;
       color: #000;
     }
   }
 
   strong {
     font-size: 15px;
-    a{
+    a {
       text-decoration: none;
       color: #222;
       transform: 0.3s;
 
-      & hover{
+      & hover {
         color: #0071db;
       }
     }
 
-    span{
+    span {
       background: #222;
       color: #fff;
       border-radius: 4px;
@@ -104,7 +104,6 @@ export const IssuesList = styled.ul`
       margin-left: 10px;
     }
   }
-
 `;
 
 export const PageActions = styled.div`
