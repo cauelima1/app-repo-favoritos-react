@@ -1,5 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { Container, Owner, Loading, BackButton, IssuesList } from "./styles";
+import {
+  Container,
+  Owner,
+  Loading,
+  BackButton,
+  IssuesList,
+  PageActions,
+  FilterList,
+} from "./styles";
 import { FaArrowLeft } from "react-icons/fa";
 import api from "../../services/api";
 
@@ -7,6 +15,13 @@ export default function Repo({ match }) {
   const [repositorio, setRepositorio] = useState({});
   const [issues, setIssues] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [filters, setFilters] = useState([
+    { state: "all", label: "Todas", active: true },
+    { state: "open", label: "Abertas", active: false },
+    { state: "closed", label: "Fechadas", active: false },
+  ]);
+  const [filterIndex, setFilterIndex] = useState(0);
 
   useEffect(() => {
     async function load() {
@@ -16,7 +31,7 @@ export default function Repo({ match }) {
         api.get(`/repos/${nomeRepo}`),
         api.get(`/repos/${nomeRepo}/issues`, {
           params: {
-            state: "open",
+            state: filters.find((f) => f.active).state,
             per_page: 5,
           },
         }),
@@ -28,7 +43,33 @@ export default function Repo({ match }) {
       setLoading(false);
     }
     load();
-  }, [match.params.repo]);
+  }, [filters, match.params.repo]);
+
+  useEffect(() => {
+    async function loadIssue() {
+      const nomeRepo = decodeURIComponent(match.params.repo);
+
+      const response = await api.get(`/repos/${nomeRepo}/issues`, {
+        params: {
+          state: filters[filterIndex].state,
+          page,
+          per_page: 5,
+        },
+      });
+      setIssues(response.data);
+    }
+
+    loadIssue();
+  }, [filterIndex, filters, match.params.repo, page]);
+
+  function handlePage(action) {
+    setPage(action === "back" ? page - 1 : page + 1);
+  }
+
+  function handleFilter(index) {
+    setFilterIndex(index);
+    console.log(filterIndex);
+  }
 
   if (loading) {
     return (
@@ -48,6 +89,20 @@ export default function Repo({ match }) {
         <p>{repositorio.description}</p>
       </Owner>
 
+      <FilterList active={filterIndex}>
+        {filters.map((filter, index) => (
+          <button
+            type="button"
+            ley={filter.label}
+            onClick={() => {
+              handleFilter(index);
+            }}
+          >
+            {filter.label}
+          </button>
+        ))}
+      </FilterList>
+
       <IssuesList>
         {issues.map((i) => (
           <li key={String(i.id)}>
@@ -64,6 +119,18 @@ export default function Repo({ match }) {
           </li>
         ))}
       </IssuesList>
+      <PageActions>
+        <button
+          disable={page < 2}
+          type="button"
+          onClick={() => handlePage("back")}
+        >
+          Voltar
+        </button>
+        <button type="button" onClick={() => handlePage("next")}>
+          Próxima
+        </button>
+      </PageActions>
     </Container>
   );
 }

@@ -51,7 +51,7 @@ export const BackButton = styled(Link)`
 `;
 
 export const IssuesList = styled.ul`
-  margin-top: 30px;
+  margin-top: 10px;
   padding-top: 30px;
   border-top: 1px solid #eee;
   list-style: none;
@@ -65,8 +65,8 @@ export const IssuesList = styled.ul`
     }
 
   img {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     border-radius: 50px;
     border: 2px solid #0d2636;
   }
@@ -105,4 +105,44 @@ export const IssuesList = styled.ul`
     }
   }
 
+`;
+
+export const PageActions = styled.div`
+  display: flex;
+  aligh-items: center;
+  justify-content: space-between;
+
+  button {
+    margin-top: 8px;
+    cursor: pointer;
+    outline: 0;
+    border: 0;
+    color: #fff;
+    background: #222;
+    padding: 5px 10px;
+    border-radius: 4px;
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+`;
+
+export const FilterList = styled.div`
+  margin: 15px 0;
+
+  button {
+    outline: 0;
+    border: 0;
+    padding: 8px;
+    border-radius: 4px;
+    margin: 0 3px;
+    cursor: pointer;
+
+    &:nth-child(${(props) => props.active + 1}) {
+      background: #0071db;
+      color: #fff;
+    }
+  }
 `;
